@@ -101,6 +101,16 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Done when: README.md has the run steps and all four limits.
   - _Requirements: none (documentation of product.md limits)_
 
+- [ ] 10. Suggestion buttons
+  - Files: `public/app.js`, `public/style.css`, `tests/page.test.js`.
+  - Add the `SUGGESTIONS` list and a button for each text, under the add item form. A click fills the item name field and moves the cursor to the quantity field. It does not send anything.
+  - The buttons have `type="button"`, look quieter than Add item, are at least 44px high, and wrap to a new line on a phone.
+  - Test: every text in `SUGGESTIONS` starts with an emoji, appears once, and is a valid name for `validateName`.
+  - Criteria: 2.5, 2.6.
+  - Depends on: task 7.
+  - Done when: `node --test` passes, and a check in a browser shows that a click fills the field and adds nothing.
+  - _Requirements: 2.5, 2.6_
+
 ## Criteria Table
 
 Test files are in `tests/`. Test names start with the criterion ID.
@@ -116,6 +126,8 @@ Test files are in `tests/`. Test names start with the criterion ID.
 | 2.2 | 2, 5, 7 | rules.test.js "2.2 ..."; api-items.test.js "2.2 ..." |
 | 2.3 | 2, 5, 7 | rules.test.js "2.3 ..."; api-items.test.js "2.3 ..." |
 | 2.4 | 2, 5, 7 | rules.test.js "2.4 ..."; api-items.test.js "2.4 ..." |
+| 2.5 | 10 | page.test.js "2.5 ..."; browser check of the buttons |
+| 2.6 | 10 | browser check: a click fills the field and adds nothing |
 | 3.1 | 2, 5, 7 | rules.test.js "3.1 ..."; api-items.test.js "3.1 ..."; manual check |
 | 3.2 | 2, 5, 7 | rules.test.js "3.2 ..."; api-items.test.js "3.2 ..." |
 | 3.3 | 2, 5, 7 | rules.test.js "3.3 ..."; api-items.test.js "3.3 ..." |
@@ -158,7 +170,7 @@ Test files are in `tests/`. Test names start with the criterion ID.
     { "id": 4, "tasks": ["6"] },
     { "id": 5, "tasks": ["7"] },
     { "id": 6, "tasks": ["8"] },
-    { "id": 7, "tasks": ["9"] }
+    { "id": 7, "tasks": ["9", "10"] }
   ]
 }
 ```

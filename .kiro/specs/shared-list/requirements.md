@@ -9,6 +9,7 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 - **System**: The MEVEE app, made of the local server and the web page.
 - **Event**: A shared meal or picnic with a name, a list of items, and a link.
 - **Item**: One thing to bring to an event. An item has a name and a quantity, which is a whole number from 1 to 99.
+- **Suggestion**: A button with an emoji and a common item name, for example 🍞 Bread. It only fills the item name field.
 - **Claim**: A guest's promise to bring part or all of an item. A claim has a guest first name and a quantity.
 - **Missing**: The quantity of an item minus the sum of its claim quantities.
 - **Complete**: An event with at least 1 item where every item has Missing equal to 0.
@@ -37,6 +38,8 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 2. IF a user submits an item name that is empty or has only spaces, THEN THE System SHALL reject the request, show an error message saying the name must be 1 to 50 characters, and leave the item list unchanged.
 3. IF a user submits a quantity that is not a whole number from 1 to 99, THEN THE System SHALL reject the request, show an error message that says the quantity must be a whole number from 1 to 99, and leave the item list unchanged.
 4. IF a user submits an item name longer than 50 characters, THEN THE System SHALL reject the request, show an error message saying the name must be 1 to 50 characters, and leave the item list unchanged.
+5. WHEN a user opens an existing event, THE System SHALL show suggestion buttons next to the add item form, each with an emoji and an item name.
+6. WHEN a user chooses a suggestion button, THE System SHALL replace the text in the item name field with the emoji and name of that suggestion and move the cursor to the quantity field, and SHALL NOT add an item until the user submits the form.
 
 ### Requirement 3: Remove an item
 

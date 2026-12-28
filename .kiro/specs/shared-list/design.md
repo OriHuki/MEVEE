@@ -86,6 +86,10 @@ All bodies are JSON. An event answer is `{ event, missing: {itemId: n}, complete
 
 Other errors: 413 BODY_TOO_LARGE for a body over 10 KB. 400 INVALID_JSON for a body that is not a JSON object (invalid JSON text, arrays, strings, numbers and null). 404 for an unknown path. The server serves only index.html, app.js and style.css from a fixed list, never a path taken from the request. Any other non-API path returns 404. The confirmation prompt for delete (7.1 and 7.3) is shown by app.js before it calls DELETE.
 
+### Suggestion buttons
+
+app.js holds a fixed list named `SUGGESTIONS` with 10 texts: 🍞 Bread, 🥗 Salad, 🧀 Cheese, 🍗 Chicken, 🍉 Watermelon, 🍰 Cake, 🥤 Drinks, 💧 Water, 🍽️ Plates, 🍴 Forks. A click writes the text in the item name field and moves the cursor to the quantity field. It makes no API call. The server gets the text as a normal item name, so rules.js, server.js and the saved data do not change.
+
 ### rules.js functions
 
 All functions are pure. They never change their input. They return `{ ok: true, ... }` or `{ ok: false, code, ... }`.
@@ -146,6 +150,7 @@ If `data.json` does not exist at start, store.js starts with `{ "events": {} }`.
 1. **Rules return error codes, they do not throw.** Alternative: throw exceptions. Not chosen: codes are easy to test with plain asserts, and server.js maps each code to a status in one table.
 2. **Server computes `missing` and `complete` on every answer.** Alternative: save them in the JSON file. Not chosen: saved totals can drift from the claims, and computed values are always correct.
 3. **Write to a temp file, then rename.** Alternative: write straight to `data.json`. Not chosen: a crash or disk error in the middle could leave a broken file and lose all events.
+4. **The emoji is part of the item name.** Alternative: a separate emoji field. Not chosen: it would change the data, the rules and the API, and give the user nothing more.
 
 ## Risks
 
@@ -164,6 +169,7 @@ If `data.json` does not exist at start, store.js starts with `{ "events": {} }`.
 | 1.3, 1.4 | GET event and GET `/e/:eventId`; app.js renders the event or the not-found message (EVENT_NOT_FOUND, 404) |
 | 1.5 | EVENT_NOT_FOUND (404) on every POST and DELETE route; nothing saved |
 | 2.1, 2.2, 2.3, 2.4 | POST items; `addItem`, `missingOf`, `validateName`, `validateQuantity` |
+| 2.5, 2.6 | app.js: the `SUGGESTIONS` list and its buttons; no API call on a click |
 | 3.1, 3.2, 3.3 | DELETE item; `removeItem` (HAS_CLAIMS 409, ITEM_NOT_FOUND 404) |
 | 4.1, 4.2, 4.3 | POST claims; `claimItem`, `missingOf`, `validateName`, `validateQuantity` |
 | 4.4, 4.5 | POST claims; `claimItem` returns EXCEEDS_MISSING with `missing` (409) or ITEM_NOT_FOUND (404) |
