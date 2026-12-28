@@ -1,5 +1,6 @@
 name: Tests
 on:
+  workflow_dispatch:
   push:
   pull_request:
 permissions:
@@ -39,3 +40,39 @@ jobs:
           cat website.log; exit 1
       - name: Try the main actions
         run: node scripts/check-online.mjs http://127.0.0.1:8787
+  publish:
+    needs: [test, website]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publish
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: See if Cloudflare is connected (docs/publish.md)
+        id: cloudflare
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "connected=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published: Cloudflare is not connected yet"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cloudflare.outputs.connected
+      - uses: actions/setup-node@v4
+        if: steps.cloudflare.outputs.connected
+        with:
+          node-version: 24
+      - name: Publish
+        if: steps.cloudflare.outputs.connected
+        shell: bash
+        run: npx --yes wrangler@4.177.0 deploy | tee publish.log
+      - name: Try the main actions on the public address
+        if: steps.cloudflare.outputs.connected
+        run: |
+          site=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' publish.log | head -1)
+          echo "::notice::The address is $site"
+          for i in $(seq 30); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$site/")" = 200 ] && break; sleep 5; done
+          node scripts/check-online.mjs "$site"

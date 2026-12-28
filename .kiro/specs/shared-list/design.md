@@ -182,6 +182,7 @@ Every answer has headers that keep the event link private (`Referrer-Policy: no-
    - Cloudflare with one shared database (D1). Not chosen: two claims at the same time would need extra care, because the check and the save are separate steps.
 6. **The local app stays, and shares api.js with the website.** Alternative: only the website, tested with Cloudflare's tools. Not chosen: tests with plain Node are fast and need no packages. The price is two small files that receive requests.
 7. **The link is the only key.** Alternative: a separate organizer link that alone can delete. Not chosen for now: it adds a second kind of link to explain. See the risk below.
+8. **GitHub Actions publishes the website, with a key in a GitHub secret.** Alternative: Cloudflare's own GitHub connection. Not chosen: Cloudflare says that a GitHub account should point to only one Cloudflare account, and the owner has two. The price is one key to keep safe. It can reach only the MEVEE account.
 
 ## Risks
 
@@ -190,7 +191,7 @@ Every answer has headers that keep the event link private (`Referrer-Policy: no-
 | Two claims arrive at the same time and both fit | api.js has no `await`, and both stores save in one step, so load, check and save cannot be mixed with another request. The second claim sees the new Missing. |
 | User text runs as HTML (script injection) | app.js uses `textContent` only, never `innerHTML` for user text (8.4). |
 | Anyone with the link can change or delete the event | Known limit, shown on the page. The link is random and never listed, and delete needs confirmation. If it causes trouble, add an organizer link (decision 7). |
-| Someone floods the website | Limits per address (12.2), 100 items per event, 10 KB per request. On the free plan a flood can stop the website until the next day, but it cannot create a bill. The daily limit is shared by all sites in the same Cloudflare account. |
+| Someone floods the website | Limits per address (12.2), 100 items per event, 10 KB per request. On the free plan a flood can stop the website until the next day, but it cannot create a bill. MEVEE has its own Cloudflare account, because the daily limit is shared by all sites in one account. |
 | Offensive text in an event | Only people with the link see it. There is no public list. Anyone with the link can remove it. |
 | Cloudflare changes its free plan or has a failure | Events are short-lived. The local app still works, and api.js can move to another host. |
 | A bad request sent straight to the API | api.js checks every input again through rules.js and limits the body size (8.5). |
