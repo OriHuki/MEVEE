@@ -1,0 +1,11 @@
+# Saved events: personal data, stays on this computer
+data.json
+data.json.tmp
+
+# Old draft, not part of the project
+_step1-draft/
+
+# Kiro's own run history
+tasks.meta.json
+
+node_modules/
