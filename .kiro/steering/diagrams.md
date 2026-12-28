@@ -39,15 +39,29 @@ flowchart LR
 
 ## Deployment
 
-The browser talks to the Node server over HTTP, and the server reads and writes the JSON file on the same local computer.
+The browser, the Node server and the JSON file are all on one computer. The server accepts connections only from that computer.
 
 ```mermaid
 flowchart LR
-    Browser["Browser (same computer or local network)"]
     subgraph Computer["Local computer"]
+        Browser["Browser"]
         Server["Node server (node:http)"]
         File[("JSON file")]
     end
     Browser -- "HTTP: page and JSON API" --> Server
     Server -- "File read and write" --> File
+```
+
+## Domain classes
+
+These are the ideas behind the whole project. The fields and their limits are in the class diagram of the feature's design.md, so they are written in one place only.
+
+```mermaid
+classDiagram
+    class Event
+    class Item
+    class Claim
+    Event "1" *-- "0..*" Item : lists
+    Item "1" *-- "0..*" Claim : is promised by
+    note for Claim "The claims of an item never add up to more than its quantity"
 ```

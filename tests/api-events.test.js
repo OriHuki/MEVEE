@@ -148,7 +148,7 @@ test('8.3 a failed save gives 500 NOT_SAVED and keeps the old data', async () =>
   assert.equal(get.json.event.name, 'Old');
 });
 
-test('8.5 a body over 10 KB gives 413 BODY_TOO_LARGE and changes nothing', async () => {
+test('10.2 a body over 10 KB gives 413 BODY_TOO_LARGE and changes nothing', async () => {
   const { base, filePath } = await start();
   const r = await call(base, 'POST', '/api/events', { name: 'x'.repeat(11 * 1024) });
   assert.equal(r.status, 413);

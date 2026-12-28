@@ -88,16 +88,16 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Check that `package.json` has no `dependencies` or `devDependencies`, that no test uses `data.json`, and that no file imports `_step1-draft`.
   - Run `npm start`, open the app in a browser, and do the manual checks in the table. Refresh the page to check that the data is the same.
   - Criteria: all.
-  - Depends on: tasks 1 to 7.
+  - Depends on: tasks 1 to 7, 10 and 11.
   - Done when: `npm test` passes and every manual check in the table is done.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 7.1, 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 8.5_
 
 - [x] 9. README
   - Files: `README.md`.
   - Explain how to run the app (Node 20 or later, `npm start`, open the address it prints) and how to run the tests (`npm test`).
-  - List the known limits: anyone with the link can change or delete an event; there are no accounts; it works only on the local network or the same computer; there are no live updates, so refresh the page to see changes.
+  - List the known limits: anyone with the link can change or delete an event; there are no accounts; it works only on the computer that runs it; there are no live updates, so refresh the page to see changes.
   - Criteria: none (documentation).
-  - Depends on: task 8.
+  - Depends on: task 7.
   - Done when: README.md has the run steps and all four limits.
   - _Requirements: none (documentation of product.md limits)_
 
@@ -110,6 +110,37 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Depends on: task 7.
   - Done when: `node --test` passes, and a check in a browser shows that a click fills the field and adds nothing.
   - _Requirements: 2.5, 2.6_
+
+- [x] 11. Page quality and server limits
+  - Files: `tests/page.test.js`, `tests/limits.test.js`, `README.md`.
+  - The page and the server already work this way. This task adds the missing tests: color contrast, connections from this computer only, and an event with 100 items.
+  - The tests in `tests/limits.test.js` run a copy of the app in a temporary folder.
+  - Criteria: 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3.
+  - Depends on: tasks 7, 10.
+  - Done when: `node --test` passes, and 9.1, 9.2 and 9.4 are checked in a browser.
+  - _Requirements: 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3_
+
+- [x] 12. Skill, hook and automatic tests
+  - Files: `.kiro/skills/trace-check/`, `.kiro/hooks/`, `.github/workflows/tests.yml`, `tests/tools.test.js`, `docs/skill.md`, `docs/hook.md`.
+  - Criteria: none (development tools). Test names start with "tool:".
+  - Depends on: task 11.
+  - Done when: `node --test` passes and trace-check finds no problem.
+  - _Requirements: none (development tools)_
+
+- [x] 13. Browser tool for Kiro
+  - Files: `.kiro/settings/mcp.json`, `.kiro/steering/page-check.md`, `docs/mcp.md`.
+  - Criteria: none (development tool).
+  - Depends on: task 7.
+  - Done when: the server starts with this configuration and can open the page.
+  - _Requirements: none (development tool)_
+
+- [ ] 14. Try the tools inside Kiro
+  - Files: `docs/skill.md`, `docs/hook.md`, `docs/mcp.md`.
+  - Run `/trace-check` and `/page-check`, and let Kiro save a file in `src/` so that the hook runs. Write in the three documents what happened.
+  - Criteria: none (evidence of use).
+  - Depends on: tasks 12, 13.
+  - Done when: each document has a dated result from a run in Kiro.
+  - _Requirements: none (evidence of use)_
 
 ## Criteria Table
 
@@ -149,13 +180,21 @@ Test files are in `tests/`. Test names start with the criterion ID.
 | 8.2 | 3, 4 | store.test.js "8.2 ..."; api-events.test.js "8.2 ..." |
 | 8.3 | 3, 4, 5, 7 | store.test.js "8.3 ..."; api-events.test.js "8.3 ..."; api-items.test.js "8.3 Property 3 rejected request changes nothing ..." |
 | 8.4 | 6, 7 | page.test.js "8.4 app.js does not use innerHTML"; manual check with `<b>x</b>` |
-| 8.5 | 4, 5 | api-events.test.js "8.5 ..." (INVALID_JSON, BODY_TOO_LARGE); api-items.test.js "8.5 ..." |
+| 8.5 | 4, 5 | api-events.test.js "8.5 ..." (INVALID_JSON); api-items.test.js "8.5 ..." |
+| 9.1 | 11 | browser check at 390 and 1000 pixels |
+| 9.2 | 11 | browser check of the height of every button and field |
+| 9.3 | 11 | page.test.js "9.3 ..." |
+| 9.4 | 11 | browser check with the Tab key |
+| 10.1 | 11 | limits.test.js "10.1 ..." |
+| 10.2 | 11 | api-events.test.js "10.2 ..." |
+| 10.3 | 11 | limits.test.js "10.3 ..." |
 
 ## Notes
 
 - No task is optional. Tests are written in the same task as the code.
 - Each task references the criteria it covers.
 - The three correctness properties are tested in tasks 2 and 5.
+- `npm test` and `node --test` run the same tests.
 - This plan only creates the task list. Start a task by opening this file and clicking "Start task".
 
 ## Task Dependency Graph
@@ -169,8 +208,11 @@ Test files are in `tests/`. Test names start with the criterion ID.
     { "id": 3, "tasks": ["5"] },
     { "id": 4, "tasks": ["6"] },
     { "id": 5, "tasks": ["7"] },
-    { "id": 6, "tasks": ["8"] },
-    { "id": 7, "tasks": ["9", "10"] }
+    { "id": 6, "tasks": ["9", "10", "13"] },
+    { "id": 7, "tasks": ["11"] },
+    { "id": 8, "tasks": ["12"] },
+    { "id": 9, "tasks": ["14"] },
+    { "id": 10, "tasks": ["8"] }
   ]
 }
 ```

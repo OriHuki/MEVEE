@@ -4,6 +4,21 @@
 
 MEVEE helps a group plan a shared meal or picnic. An organizer creates an event with a list of items. Guests claim items from the list, so nobody brings the same thing and nothing is forgotten. Everyone uses the same event link. There are no accounts and no special permissions. The app runs locally and saves data in one JSON file.
 
+## Priorities
+
+| Priority | Requirements | Why |
+|---|---|---|
+| Must | 1, 2.1 to 2.4, 4, 5, 8 | Without them there is no shared list that people can trust. |
+| Should | 3, 6, 7, 9, 10 | The list works without them, but mistakes are harder to fix and the page is harder to use. |
+| Could | 2.5, 2.6 | They save typing. |
+
+## Assumptions and boundaries
+
+- The people who use an event know and trust each other. Anyone with the link can change it.
+- The app and all its users are on one computer. There is no network access and no public hosting.
+- The browser is a current version of Chrome, Edge or Firefox.
+- An event has up to 100 items. Larger events may work, but nobody has checked them.
+
 ## Glossary
 
 - **System**: The MEVEE app, made of the local server and the web page.
@@ -38,7 +53,7 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 2. IF a user submits an item name that is empty or has only spaces, THEN THE System SHALL reject the request, show an error message saying the name must be 1 to 50 characters, and leave the item list unchanged.
 3. IF a user submits a quantity that is not a whole number from 1 to 99, THEN THE System SHALL reject the request, show an error message that says the quantity must be a whole number from 1 to 99, and leave the item list unchanged.
 4. IF a user submits an item name longer than 50 characters, THEN THE System SHALL reject the request, show an error message saying the name must be 1 to 50 characters, and leave the item list unchanged.
-5. WHEN a user opens an existing event, THE System SHALL show suggestion buttons next to the add item form, each with an emoji and an item name.
+5. WHEN a user opens an existing event, THE System SHALL show suggestion buttons next to the add item form, each with an emoji and an item name.
 6. WHEN a user chooses a suggestion button, THE System SHALL replace the text in the item name field with the emoji and name of that suggestion and move the cursor to the quantity field, and SHALL NOT add an item until the user submits the form.
 
 ### Requirement 3: Remove an item
@@ -104,3 +119,24 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 3. IF the System cannot write a change to the local JSON file, THEN THE System SHALL keep the last saved event data unchanged and show an error message that says the change was not saved.
 4. WHEN the System shows an event name, item name, or guest first name, THE System SHALL show the text as plain text, so that characters such as "<" and ">" appear as typed and are not run as HTML.
 5. IF a request sent directly to the server has invalid input, THEN THE System SHALL reject it with the same rules as the page and change nothing.
+
+### Requirement 9: A page that is easy to read and use
+
+**User Story:** As a guest, I want to read and use the page on a small screen and with a keyboard, so that I can claim an item without help.
+
+#### Acceptance Criteria
+
+1. WHILE the page is 390 pixels wide or wider, THE System SHALL show it without sideways scrolling.
+2. THE System SHALL show every button and input field at least 44 pixels high.
+3. THE System SHALL show its text colors with a contrast of at least 4.5 to 1 against their background.
+4. WHEN a user moves to a button, link or input field with the keyboard, THE System SHALL show a visible outline around it.
+
+### Requirement 10: Limits of the server
+
+**User Story:** As an organizer, I want the app to stay on my computer and answer quickly, so that strangers cannot open my list and nobody has to wait.
+
+#### Acceptance Criteria
+
+1. THE System SHALL accept connections only from the computer that it runs on.
+2. IF a request body is larger than 10 KB, THEN THE System SHALL reject the request and change nothing.
+3. WHEN a user opens an event with 100 items, THE System SHALL answer the request within 1 second.

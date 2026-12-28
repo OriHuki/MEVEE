@@ -151,6 +151,7 @@ If `data.json` does not exist at start, store.js starts with `{ "events": {} }`.
 2. **Server computes `missing` and `complete` on every answer.** Alternative: save them in the JSON file. Not chosen: saved totals can drift from the claims, and computed values are always correct.
 3. **Write to a temp file, then rename.** Alternative: write straight to `data.json`. Not chosen: a crash or disk error in the middle could leave a broken file and lose all events.
 4. **The emoji is part of the item name.** Alternative: a separate emoji field. Not chosen: it would change the data, the rules and the API, and give the user nothing more.
+5. **The server listens only on 127.0.0.1.** Alternative: listen on the local network, so guests can use their phones. Not chosen for now: there are no accounts, so anyone on the network could change or delete events. It is one line in server.js, and changing it needs a new decision here first.
 
 ## Risks
 
@@ -180,6 +181,10 @@ If `data.json` does not exist at start, store.js starts with `{ "events": {} }`.
 | 8.1, 8.2, 8.3 | store.js reads `data.json`; temp file and rename (Failed save keeps old data); server.js answers 500 NOT_SAVED |
 | 8.4 | app.js uses `textContent` for event, item and guest names |
 | 8.5 | server.js passes every request through rules.js; INVALID_JSON and 413 BODY_TOO_LARGE |
+| 9.1, 9.2, 9.3, 9.4 | style.css: wrapping rows, `min-height`, color variables, `:focus-visible` |
+| 10.1 | server.js listens on 127.0.0.1 |
+| 10.2 | server.js body limit, 413 BODY_TOO_LARGE |
+| 10.3 | server.js answers from the data that store.js keeps in memory |
 
 ## Correctness Properties
 

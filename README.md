@@ -1,20 +1,39 @@
 # MEVEE
 
-A small web app for sharing a list of items for an event, where guests claim what they will bring.
+A small web app for a shared meal or picnic. One person makes a list, and guests claim what they will bring, so nothing is forgotten and nobody brings the same thing.
+
+![An event with three items, on a computer and on a phone](docs/images/event.png)
 
 ## Run
 
-1. Install Node 20 or later.
-2. Run `npm start`.
-3. Open the address it prints.
+1. Install [Node](https://nodejs.org) 20 or later. There is nothing else to install.
+2. Open a terminal in this folder and run `node src/server.js`.
+3. Open http://127.0.0.1:3000 in a browser on the same computer.
+
+To stop the app, press Ctrl+C in the terminal. The events are saved in `data.json`, which the app creates.
 
 ## Test
 
-Run `npm test`.
+Run `node --test`.
+
+`npm start` and `npm test` do the same two things. Some Windows computers block `npm` in PowerShell, and there the `node` commands still work.
 
 ## Known limits
 
-- Anyone with the link can change or delete an event.
-- There are no accounts.
-- It works only on the local network or the same computer.
+- It works only on the computer that runs it. Phones and other computers cannot open the link.
+- There are no accounts. Anyone who opens an event on that computer can change or delete it.
 - There are no live updates. Refresh the page to see changes.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Why this app exists | [proposal.md](proposal.md) |
+| Rules for the whole project | [.kiro/steering](.kiro/steering) |
+| Requirements, design and tasks | [.kiro/specs/shared-list](.kiro/specs/shared-list) |
+| Code | [src](src) for the server, [public](public) for the page |
+| Tests | [tests](tests) |
+| Mistakes the AI made, and how they were found | [docs/ai-review.md](docs/ai-review.md) |
+| The Skill, the browser tool and the hook | [docs/skill.md](docs/skill.md), [docs/mcp.md](docs/mcp.md), [docs/hook.md](docs/hook.md) |
+
+No license has been chosen yet, so please ask before you reuse the code.
