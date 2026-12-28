@@ -101,7 +101,7 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Done when: README.md has the run steps and all four limits.
   - _Requirements: none (documentation of product.md limits)_
 
-- [ ] 10. Suggestion buttons
+- [x] 10. Suggestion buttons
   - Files: `public/app.js`, `public/style.css`, `tests/page.test.js`.
   - Add the `SUGGESTIONS` list and a button for each text, under the add item form. A click fills the item name field and moves the cursor to the quantity field. It does not send anything.
   - The buttons have `type="button"`, look quieter than Add item, are at least 44px high, and wrap to a new line on a phone.

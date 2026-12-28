@@ -2,6 +2,20 @@
 const appEl = document.getElementById('app');
 const messageEl = document.getElementById('message');
 
+// Suggestions for the item name. Change a line here to change a button.
+const SUGGESTIONS = [
+  '🍞 Bread',
+  '🥗 Salad',
+  '🧀 Cheese',
+  '🍗 Chicken',
+  '🍉 Watermelon',
+  '🍰 Cake',
+  '🥤 Drinks',
+  '💧 Water',
+  '🍽️ Plates',
+  '🍴 Forks',
+];
+
 function el(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -118,6 +132,21 @@ function renderDeletePrompt(event, holder) {
   holder.append(box);
 }
 
+/** Buttons that fill the item name field. A click adds nothing to the event. */
+function suggestionButtons(nameInput, qtyInput) {
+  const box = el('div', undefined, 'suggestions');
+  for (const text of SUGGESTIONS) {
+    const button = el('button', text, 'suggestion');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      nameInput.value = text;
+      qtyInput.focus();
+    });
+    box.append(button);
+  }
+  return box;
+}
+
 function renderEvent(answer) {
   const { event, missing, complete } = answer;
   const base = '/api/events/' + encodeURIComponent(event.id);
@@ -140,7 +169,7 @@ function renderEvent(answer) {
     e.preventDefault();
     change('POST', base + '/items', { name: nameInput.value, quantity: Number(qtyInput.value) });
   });
-  appEl.append(addForm);
+  appEl.append(addForm, suggestionButtons(nameInput, qtyInput));
 
   if (event.items.length === 0) {
     appEl.append(el('p', 'This event has no items'));

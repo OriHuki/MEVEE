@@ -42,6 +42,9 @@ button { padding: 0 1rem; cursor: pointer; background: var(--main); color: #fff;
 /* Quieter buttons: no border */
 button.quiet, button.danger { background: transparent; color: var(--quiet); }
 button.danger { color: var(--error); }
+/* Suggestion buttons under the add form */
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.suggestion { padding: 0 0.8rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Labels and messages */
 .missing { font-weight: bold; padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--missing); background: var(--missing-bg); }
