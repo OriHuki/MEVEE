@@ -1,0 +1,35 @@
+# Review of AI output
+
+AI tools wrote almost all the text and code in this project. This page lists mistakes they made, how each one was found, and what changed. State on 28 December 2026.
+
+Tasks 1 to 9 and the first look of the page were made with Kiro, from written prompts. Tasks 10 to 13 were made with another AI assistant, outside Kiro. An AI assistant also did much of the checking, so a person still has to do the final check (task 8).
+
+## Mistakes and fixes
+
+| What the AI did | How it was found | Fix |
+|---|---|---|
+| structure.md allowed tests to import only from `src/`, but every test needs `node:test` | Reading the rule against the plan for tests | The rule now allows Node's own modules |
+| Quantity tests were labeled 1.1 and 1.2, which are about event names | Comparing test names with the requirements | Renamed to 2.1 and 2.3 |
+| The README task was marked as done, but there was no README.md | Listing the files | README.md was written |
+| Removing a claimed item said "The item has claims". Criterion 3.2 asks for a message that says what to do | Comparing the message with 3.2. All tests passed, because they checked only the error code | New message, and a test that checks the text |
+| The proposal promised use on the local network, but the server accepted only its own computer | Reading server.js against proposal.md | One clear decision: this computer only (design decision 5, criterion 10.1, and a test) |
+| Two CSS rules for the progress bar were joined into one. A browser ignores the whole rule if it does not know one of the names, so the bar had the wrong color | Looking at the page. 72 tests passed | Two separate rules |
+| On a phone, a long item name was squeezed into seven short lines, and "Confirm delete" touched "Cancel" | Opening the page at 390 pixels | New phone layout, and criteria 9.1 to 9.4 |
+| Several tasks ran one after another without a stop for review, and an old prompt that ran late reset the marks of finished tasks | Reading tasks.md after each run | Marks corrected. One task and one chat at a time |
+| New criteria 9.1 to 10.3 were written without tasks | The first run of trace-check listed 10 problems | Task 11 and new rows in the criteria table |
+| An edit left mixed line endings in requirements.md | A later edit could not find its text | One line ending for all files, set in `.gitattributes` |
+
+## What we learned
+
+- Passing tests show only what the tests check. Three of these mistakes were found by looking at the page or by reading the requirement again.
+- "Done" in tasks.md is a claim. Check it against the files.
+- Small steps make mistakes easy to find.
+
+## What checks the work now
+
+| Check | When it runs |
+|---|---|
+| [Tests](../tests) | By hand, after Kiro saves a file ([hook](hook.md)), and on GitHub after every push |
+| [trace-check](skill.md) | When asked, and on GitHub after every push |
+| [Page check](mcp.md) | When asked, in Kiro |
+| A person | Task 8, not done yet |

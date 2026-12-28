@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--browser", "msedge",
+        "--isolated",
+        "--viewport-size", "390x844",
+        "--snapshot-boxes",
+        "--allowed-origins", "http://127.0.0.1:3000",
+        "--output-dir", ".playwright-mcp"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "browser_snapshot",
+        "browser_take_screenshot",
+        "browser_console_messages",
+        "browser_resize"
+      ],
+      "disabledTools": [
+        "browser_run_code_unsafe",
+        "browser_evaluate",
+        "browser_file_upload",
+        "browser_drop"
+      ]
+    }
+  }
+}

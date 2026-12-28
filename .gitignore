@@ -9,3 +9,6 @@ _step1-draft/
 tasks.meta.json
 
 node_modules/
+
+# Files of the browser tool
+.playwright-mcp/
