@@ -39,16 +39,25 @@ flowchart LR
 
 ## Deployment
 
-The browser, the Node server and the JSON file are all on one computer. The server accepts connections only from that computer.
+Guests use the website. The Node server is for development, and accepts connections only from its own computer. Both use the same rules.js and api.js.
 
 ```mermaid
 flowchart LR
-    subgraph Computer["Local computer"]
+    subgraph Phone["Guest's phone or computer"]
+        Guest["Browser"]
+    end
+    subgraph Cloud["Cloudflare"]
+        Worker["Worker: page and API"]
+        Object[("One Durable Object per event")]
+    end
+    subgraph Computer["Developer's computer"]
         Browser["Browser"]
         Server["Node server (node:http)"]
         File[("JSON file")]
     end
-    Browser -- "HTTP: page and JSON API" --> Server
+    Guest -- "HTTPS" --> Worker
+    Worker -- "Requests for one event" --> Object
+    Browser -- "HTTP" --> Server
     Server -- "File read and write" --> File
 ```
 

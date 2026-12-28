@@ -88,7 +88,7 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Check that `package.json` has no `dependencies` or `devDependencies`, that no test uses `data.json`, and that no file imports `_step1-draft`.
   - Run `npm start`, open the app in a browser, and do the manual checks in the table. Refresh the page to check that the data is the same.
   - Criteria: all.
-  - Depends on: tasks 1 to 7, 10 and 11.
+  - Depends on: tasks 1 to 7, 10, 11, 17 and 18.
   - Done when: `npm test` passes and every manual check in the table is done.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 7.1, 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 8.5_
 
@@ -142,6 +142,38 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Done when: each document has a dated result from a run in Kiro.
   - _Requirements: none (evidence of use)_
 
+- [ ] 15. One API for both servers
+  - Files: `src/api.js`, `src/server.js`, `src/rules.js`, `tests/rules.test.js`, `tests/api-items.test.js`, `tests/api-events.test.js`.
+  - Move the API out of server.js to api.js without changing its answers. Add the 100-item limit and the security headers.
+  - Criteria: 10.4, 12.1, 12.4.
+  - Depends on: task 5.
+  - Done when: all earlier API tests pass without a change to what they expect.
+  - _Requirements: 10.4, 12.1, 12.4_
+
+- [ ] 16. The website on Cloudflare
+  - Files: `worker/online.js`, `worker/index.js`, `wrangler.jsonc`, `tests/online.test.js`, `scripts/check-online.mjs`, `.github/workflows/tests.yml`.
+  - online.js gets its storage and limiters as parameters, so tests can pass simple stand-ins.
+  - Criteria: 8.1, 8.2, 8.3 (website part), 12.1, 12.2, 12.3, 12.4.
+  - Depends on: task 15.
+  - Done when: `node --test` passes, and check-online.mjs passes against Cloudflare's own local copy (`npx wrangler@4.177.0 dev`).
+  - _Requirements: 8.1, 8.2, 8.3, 12.1, 12.2, 12.3, 12.4_
+
+- [ ] 17. The page on a phone
+  - Files: `public/index.html`, `public/app.js`, `public/style.css`, `tests/page.test.js`.
+  - Add the Share button, the number keyboard, the direction of names and the text about privacy.
+  - Criteria: 11.2, 11.3, 11.4, 12.5.
+  - Depends on: tasks 10, 11.
+  - Done when: `node --test` passes, and the page is checked in a browser at 390 pixels with touch.
+  - _Requirements: 11.2, 11.3, 11.4, 12.5_
+
+- [ ] 18. Publish the website
+  - Files: `docs/publish.md`, `README.md`.
+  - Only after the owner of the project agrees. Then run check-online.mjs on the public address, and open an event on a real phone.
+  - Criteria: 11.1.
+  - Depends on: tasks 16, 17.
+  - Done when: a guest claims an item from a real phone, without the home network.
+  - _Requirements: 11.1_
+
 ## Criteria Table
 
 Test files are in `tests/`. Test names start with the criterion ID.
@@ -188,6 +220,16 @@ Test files are in `tests/`. Test names start with the criterion ID.
 | 10.1 | 11 | limits.test.js "10.1 ..." |
 | 10.2 | 11 | api-events.test.js "10.2 ..." |
 | 10.3 | 11 | limits.test.js "10.3 ..." |
+| 10.4 | 15 | rules.test.js "10.4 ..."; api-items.test.js "10.4 ..." |
+| 11.1 | 18 | manual check with a real phone |
+| 11.2 | 17 | browser check: the menu opens, or the link is copied |
+| 11.3 | 17 | page.test.js "11.3 ..."; manual check with a real phone |
+| 11.4 | 17 | browser check with a Hebrew name |
+| 12.1 | 15, 16 | api-events.test.js "12.1 ..."; online.test.js "12.1 ..." |
+| 12.2 | 16 | online.test.js "12.2 ..." |
+| 12.3 | 16 | online.test.js "12.3 ..." |
+| 12.4 | 15, 16 | api-events.test.js "12.4 ..."; online.test.js "12.4 ..." |
+| 12.5 | 17 | page.test.js "12.5 ..." |
 
 ## Notes
 
@@ -211,8 +253,10 @@ Test files are in `tests/`. Test names start with the criterion ID.
     { "id": 6, "tasks": ["9", "10", "13"] },
     { "id": 7, "tasks": ["11"] },
     { "id": 8, "tasks": ["12"] },
-    { "id": 9, "tasks": ["14"] },
-    { "id": 10, "tasks": ["8"] }
+    { "id": 9, "tasks": ["14", "15", "17"] },
+    { "id": 10, "tasks": ["16"] },
+    { "id": 11, "tasks": ["18"] },
+    { "id": 12, "tasks": ["8"] }
   ]
 }
 ```

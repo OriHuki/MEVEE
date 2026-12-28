@@ -2,26 +2,29 @@
 
 ## Introduction
 
-MEVEE helps a group plan a shared meal or picnic. An organizer creates an event with a list of items. Guests claim items from the list, so nobody brings the same thing and nothing is forgotten. Everyone uses the same event link. There are no accounts and no special permissions. The app runs locally and saves data in one JSON file.
+MEVEE helps a group plan a shared meal or picnic. An organizer creates an event with a list of items. Guests claim items from the list, so nobody brings the same thing and nothing is forgotten. Everyone uses the same event link. There are no accounts and no special permissions. Guests open the link on their phones, on a public website. The same app also runs on one computer, to develop and test it.
 
 ## Priorities
 
 | Priority | Requirements | Why |
 |---|---|---|
-| Must | 1, 2.1 to 2.4, 4, 5, 8 | Without them there is no shared list that people can trust. |
-| Should | 3, 6, 7, 9, 10 | The list works without them, but mistakes are harder to fix and the page is harder to use. |
+| Must | 1, 2.1 to 2.4, 4, 5, 8, 11.1, 12 | Without them there is no shared list that people can trust. |
+| Should | 3, 6, 7, 9, 10, 11.2 to 11.4 | The list works without them, but mistakes are harder to fix and the page is harder to use. |
 | Could | 2.5, 2.6 | They save typing. |
 
 ## Assumptions and boundaries
 
 - The people who use an event know and trust each other. Anyone with the link can change it.
-- The app and all its users are on one computer. There is no network access and no public hosting.
+- Guests need the internet to open the website.
+- The website uses Cloudflare's free plan. If its daily limit is reached, the website stops answering until the next day.
 - The browser is a current version of Chrome, Edge or Firefox.
-- An event has up to 100 items. Larger events may work, but nobody has checked them.
+- There are no live updates. A guest refreshes the page to see what others did.
 
 ## Glossary
 
-- **System**: The MEVEE app, made of the local server and the web page.
+- **System**: The MEVEE app, made of a server and the web page.
+- **Website**: The System on the public internet.
+- **Local app**: The System on one computer, started with `node src/server.js`, for development and tests.
 - **Event**: A shared meal or picnic with a name, a list of items, and a link.
 - **Item**: One thing to bring to an event. An item has a name and a quantity, which is a whole number from 1 to 99.
 - **Suggestion**: A button with an emoji and a common item name, for example 🍞 Bread. It only fills the item name field.
@@ -114,9 +117,9 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 
 #### Acceptance Criteria
 
-1. WHEN a user refreshes the page, THE System SHALL show the event with the same event name, items, and claims that were last saved in the local JSON file.
-2. WHEN the System changes an event, THE System SHALL write the change to the local JSON file before it tells the user the change succeeded.
-3. IF the System cannot write a change to the local JSON file, THEN THE System SHALL keep the last saved event data unchanged and show an error message that says the change was not saved.
+1. WHEN a user refreshes the page, THE System SHALL show the event with the same event name, items, and claims that were last saved.
+2. WHEN the System changes an event, THE System SHALL save the change before it tells the user the change succeeded.
+3. IF the System cannot save a change, THEN THE System SHALL keep the last saved event data unchanged and show an error message that says the change was not saved.
 4. WHEN the System shows an event name, item name, or guest first name, THE System SHALL show the text as plain text, so that characters such as "<" and ">" appear as typed and are not run as HTML.
 5. IF a request sent directly to the server has invalid input, THEN THE System SHALL reject it with the same rules as the page and change nothing.
 
@@ -133,10 +136,34 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 
 ### Requirement 10: Limits of the server
 
-**User Story:** As an organizer, I want the app to stay on my computer and answer quickly, so that strangers cannot open my list and nobody has to wait.
+**User Story:** As an organizer, I want clear limits, so that the app answers quickly and the test copy stays private.
 
 #### Acceptance Criteria
 
-1. THE System SHALL accept connections only from the computer that it runs on.
+1. THE Local app SHALL accept connections only from the computer that it runs on.
 2. IF a request body is larger than 10 KB, THEN THE System SHALL reject the request and change nothing.
 3. WHEN a user opens an event with 100 items, THE System SHALL answer the request within 1 second.
+4. IF a user adds an item to an event that already has 100 items, THEN THE System SHALL reject the request, show an error message saying that the list is full, and leave the item list unchanged.
+
+### Requirement 11: Use on a phone
+
+**User Story:** As a guest, I want to open the event on my phone, so that I can claim an item wherever I am.
+
+#### Acceptance Criteria
+
+1. WHEN a guest opens an event link of the Website in a phone browser, THE System SHALL show the event and let the guest do everything in Requirements 2 to 7.
+2. WHEN a user presses Share on an event page, THE System SHALL open the phone's share menu with the event link, or copy the link and say so if there is no share menu.
+3. WHEN a guest touches a quantity field on a phone, THE System SHALL ask for the number keyboard.
+4. WHEN a name starts with a letter of a right-to-left language, such as Hebrew, THE System SHALL show that name from right to left.
+
+### Requirement 12: Protection of the public website
+
+**User Story:** As an organizer, I want strangers kept out of my event and old data deleted, so that I can share the link without worry.
+
+#### Acceptance Criteria
+
+1. WHEN the System creates an event, THE System SHALL give it a random UUID (version 4) as its id, and SHALL offer no way to list events.
+2. IF more than 10 events are created, or more than 60 other changes are sent, from one internet address within 1 minute, THEN THE Website SHALL reject the extra requests and show an error message that asks to wait a minute.
+3. WHEN 60 days pass since the last change to an event, THE Website SHALL delete the event with all its items and claims.
+4. THE System SHALL tell browsers with every page not to pass the event link to other sites, and SHALL tell search engines not to list the page.
+5. THE System SHALL show on every page who can see an event and when the Website deletes it.
