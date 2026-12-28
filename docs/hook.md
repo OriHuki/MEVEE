@@ -1,6 +1,6 @@
 # Hook: run the tests after Kiro saves
 
-A hook reacts to an event by itself. This one runs all the tests each time Kiro saves a JavaScript file in `src/`, `public/` or `tests/`, so Kiro learns about a broken test right away and not at the end of a task.
+A hook reacts to an event by itself. This one runs all the tests each time Kiro saves a JavaScript file in `src/`, `public/`, `tests/` or `worker/`, so Kiro learns about a broken test right away and not at the end of a task.
 
 | File | Purpose |
 |---|---|

@@ -18,6 +18,7 @@ MEVEE helps a group plan a shared meal or picnic. An organizer creates an event 
 - Guests need the internet to open the website.
 - The website uses Cloudflare's free plan. If its daily limit is reached, the website stops answering until the next day.
 - The browser is a current version of Chrome, Edge or Firefox.
+- Cloudflare counts the changes of an address approximately (12.2), so a few more than the limit may pass.
 - There are no live updates. A guest refreshes the page to see what others did.
 
 ## Glossary

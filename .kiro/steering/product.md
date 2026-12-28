@@ -28,7 +28,7 @@ MEVEE helps a group plan a shared meal or picnic. It gives one list of items, so
 - Collect only what the list needs: a first name and a quantity. Do not ask for a phone number, an email or an address.
 - The website runs on Cloudflare, which stores the events and handles each visit. Do not send data to any other service. There is no analytics and no advertising.
 - Never commit data.json. It can hold people's names.
-- Deleting an event deletes its items and claims from the data file.
+- Deleting an event deletes its items and claims, on the website and on your own computer.
 - Do not copy code, images or fonts into the project without checking their license and naming the source. Today the app has none: emojis are drawn by the user's own device.
 - These are project rules, not legal advice.
 

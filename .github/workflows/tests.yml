@@ -22,3 +22,20 @@ jobs:
         run: node --test
       - name: Check that every criterion has a task and a test
         run: node .kiro/skills/trace-check/scripts/trace-check.mjs
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start the website with Cloudflare's own software
+        run: |
+          npx --yes wrangler@4.177.0 dev --port 8787 > website.log 2>&1 &
+          for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8787/ && exit 0; sleep 2; done
+          cat website.log; exit 1
+      - name: Try the main actions
+        run: node scripts/check-online.mjs http://127.0.0.1:8787

@@ -29,6 +29,38 @@ function showMessage(text, isSuccess) {
   messageEl.className = isSuccess ? 'ok' : '';
 }
 
+/** A name that a user typed. bdi shows Hebrew and Arabic from right to left. */
+function nameEl(text) {
+  return el('bdi', text);
+}
+
+/** Opens the share menu of the phone. Without a share menu, copies the link. */
+async function shareLink(name, link) {
+  showMessage('');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: name, url: link });
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return; // The user closed the menu.
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link);
+    showMessage('The link was copied', true);
+  } catch {
+    showMessage('Copy this link: ' + link, true);
+  }
+}
+
+function shareButton(event) {
+  const button = el('button', 'Share');
+  button.type = 'button';
+  const link = window.location.origin + '/e/' + encodeURIComponent(event.id);
+  button.addEventListener('click', () => shareLink(event.name, link));
+  return button;
+}
+
 /** Calls the API. Resolves to {status, body}; a network failure gives an error body. */
 async function api(method, url, payload) {
   try {
@@ -48,11 +80,7 @@ async function api(method, url, payload) {
 function renderHome() {
   appEl.replaceChildren();
   const form = el('form');
-  const input = el('input');
-  input.type = 'text';
-  input.name = 'name';
-  input.placeholder = 'Event name';
-  input.setAttribute('aria-label', 'Event name');
+  const input = field('name', 'Event name');
   const button = el('button', 'Create event');
   button.type = 'submit';
   form.append(input, button);
@@ -69,16 +97,18 @@ function renderHome() {
     }
     const link = el('a', window.location.origin + '/e/' + body.event.id);
     link.href = '/e/' + encodeURIComponent(body.event.id);
-    result.append(el('p', 'Event created. Share this link:'), link);
+    result.append(el('p', 'Event created. Share this link:'), link, shareButton(body.event));
     input.value = '';
   });
 
   appEl.append(el('h2', 'Create an event'), form, result);
 }
 
-function field(name, label, type) {
+function field(name, label) {
   const input = el('input');
-  input.type = type || 'text';
+  input.type = 'text';
+  if (name === 'quantity') input.inputMode = 'numeric';
+  else input.dir = 'auto';
   input.name = name;
   input.placeholder = label;
   input.setAttribute('aria-label', label);
@@ -111,7 +141,9 @@ function renderDeletePrompt(event, holder) {
   holder.replaceChildren();
   const box = el('div', undefined, 'prompt');
   box.setAttribute('role', 'dialog');
-  box.append(el('p', 'Delete the event "' + event.name + '" with all its items and claims?'));
+  const question = el('p');
+  question.append('Delete the event "', nameEl(event.name), '" with all its items and claims?');
+  box.append(question);
   const confirmBtn = el('button', 'Confirm delete');
   confirmBtn.type = 'button';
   const cancelBtn = el('button', 'Cancel', 'quiet');
@@ -156,7 +188,9 @@ function renderEvent(answer) {
   deleteBtn.type = 'button';
   deleteBtn.addEventListener('click', () => renderDeletePrompt(event, promptHolder));
   const header = el('div', undefined, 'row event-header');
-  header.append(el('h2', event.name), deleteBtn);
+  const title = el('h2');
+  title.append(nameEl(event.name));
+  header.append(title, shareButton(event), deleteBtn);
   appEl.append(header, promptHolder);
 
   const addForm = el('form');
@@ -189,7 +223,9 @@ function renderEvent(answer) {
     removeBtn.type = 'button';
     removeBtn.addEventListener('click', () => change('DELETE', itemUrl));
     const itemRow = el('div', undefined, 'row item-row');
-    itemRow.append(el('span', item.name + ' x' + item.quantity + ' ', 'item-name'), missingEl, removeBtn);
+    const itemName = el('span', undefined, 'item-name');
+    itemName.append(nameEl(item.name), ' x' + item.quantity + ' ');
+    itemRow.append(itemName, missingEl, removeBtn);
     const bar = el('progress', undefined, 'bar');
     bar.max = item.quantity;
     bar.value = item.quantity - left;
@@ -199,12 +235,14 @@ function renderEvent(answer) {
     if (item.claims.length > 0) {
       const claims = el('ul', undefined, 'claims');
       for (const claim of item.claims) {
-        const cli = el('li', claim.guest + ': ' + claim.quantity + ' ');
+        const cli = el('li');
+        const guest = el('span');
+        guest.append(nameEl(claim.guest), ': ' + claim.quantity);
         const cancelBtn = el('button', 'Cancel claim', 'quiet');
         cancelBtn.type = 'button';
         cancelBtn.addEventListener('click', () =>
           change('DELETE', itemUrl + '/claims/' + encodeURIComponent(claim.id)));
-        cli.append(cancelBtn);
+        cli.append(guest, cancelBtn);
         claims.append(cli);
       }
       li.append(claims);

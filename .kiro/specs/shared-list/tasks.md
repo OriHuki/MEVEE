@@ -142,7 +142,7 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Done when: each document has a dated result from a run in Kiro.
   - _Requirements: none (evidence of use)_
 
-- [ ] 15. One API for both servers
+- [x] 15. One API for both servers
   - Files: `src/api.js`, `src/server.js`, `src/rules.js`, `tests/rules.test.js`, `tests/api-items.test.js`, `tests/api-events.test.js`.
   - Move the API out of server.js to api.js without changing its answers. Add the 100-item limit and the security headers.
   - Criteria: 10.4, 12.1, 12.4.
@@ -150,15 +150,15 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - Done when: all earlier API tests pass without a change to what they expect.
   - _Requirements: 10.4, 12.1, 12.4_
 
-- [ ] 16. The website on Cloudflare
-  - Files: `worker/online.js`, `worker/index.js`, `wrangler.jsonc`, `tests/online.test.js`, `scripts/check-online.mjs`, `.github/workflows/tests.yml`.
-  - online.js gets its storage and limiters as parameters, so tests can pass simple stand-ins.
+- [x] 16. The website on Cloudflare
+  - Files: `worker/index.js`, `wrangler.jsonc`, `tests/online.test.js`, `scripts/check-online.mjs`, `.github/workflows/tests.yml`.
+  - index.js gets its storage and limiters as parameters, so tests can pass simple stand-ins.
   - Criteria: 8.1, 8.2, 8.3 (website part), 12.1, 12.2, 12.3, 12.4.
   - Depends on: task 15.
   - Done when: `node --test` passes, and check-online.mjs passes against Cloudflare's own local copy (`npx wrangler@4.177.0 dev`).
   - _Requirements: 8.1, 8.2, 8.3, 12.1, 12.2, 12.3, 12.4_
 
-- [ ] 17. The page on a phone
+- [x] 17. The page on a phone
   - Files: `public/index.html`, `public/app.js`, `public/style.css`, `tests/page.test.js`.
   - Add the Share button, the number keyboard, the direction of names and the text about privacy.
   - Criteria: 11.2, 11.3, 11.4, 12.5.

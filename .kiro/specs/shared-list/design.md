@@ -17,8 +17,7 @@ Both use the same rules (rules.js) and the same API code (api.js). Only the way 
 | src/api.js | Turns one API request into one answer. Gets a store, the method, the path and the body text. Uses no Node and no Cloudflare module. Also holds the error messages and the security headers. Imports rules.js. |
 | src/store.js | Reads and writes the JSON file with sync functions only. Gets the file path as a parameter. Imports only Node built-ins. |
 | src/server.js | The local app: a node:http server. Exports `createServer(filePath)`, which creates the server without starting it. Serves the page and passes API requests to api.js. Imports api.js and store.js. |
-| worker/online.js | The website: serves the page, limits requests, finds the Durable Object of the event, and deletes old events. Imports api.js. |
-| worker/index.js | Connects online.js to Cloudflare. |
+| worker/index.js | The website: serves the page, limits changes, finds the Durable Object of the event, and deletes old events. Imports api.js. |
 | wrangler.jsonc | The settings of the website. |
 | scripts/check-online.mjs | Tries the main actions on a running site and deletes its own test event. |
 | public/index.html | The page. Loads app.js and style.css. |
@@ -31,7 +30,7 @@ Both use the same rules (rules.js) and the same API code (api.js). Only the way 
 flowchart LR
   index[public/index.html] --> app[public/app.js]
   app -- "HTTP JSON API" --> server[src/server.js]
-  app -- "HTTPS JSON API" --> online[worker/online.js]
+  app -- "HTTPS JSON API" --> online[worker/index.js]
   server --> api[src/api.js]
   online --> api
   api --> rules[src/rules.js]
@@ -98,7 +97,7 @@ All bodies are JSON. An event answer is `{ event, missing: {itemId: n}, complete
 | DELETE | `/api/events/:eventId/items/:itemId/claims/:claimId` | none | 200 event answer | 404 EVENT_NOT_FOUND, 404 ITEM_NOT_FOUND, 404 CLAIM_NOT_FOUND, 500 NOT_SAVED |
 | DELETE | `/api/events/:eventId` | none | 200 `{deleted: true}` | 404 EVENT_NOT_FOUND, 500 NOT_SAVED |
 
-Other errors: 409 LIST_FULL when an event already has 100 items. 429 TOO_MANY on the website when one address sends too many changes. 413 BODY_TOO_LARGE for a body over 10 KB. 400 INVALID_JSON for a body that is not a JSON object (invalid JSON text, arrays, strings, numbers and null). 404 for an unknown path. The server serves only index.html, app.js and style.css from a fixed list, never a path taken from the request. Any other non-API path returns 404. The confirmation prompt for delete (7.1 and 7.3) is shown by app.js before it calls DELETE.
+Other errors: 409 LIST_FULL when an event already has 100 items. 429 TOO_MANY on the website when one address sends too many changes. 503 UNAVAILABLE when the website cannot reach the storage. 413 BODY_TOO_LARGE for a body over 10 KB. 400 INVALID_JSON for a body that is not a JSON object (invalid JSON text, arrays, strings, numbers and null). 404 for an unknown path. The server serves only index.html, app.js and style.css from a fixed list, never a path taken from the request. Any other non-API path returns 404. The confirmation prompt for delete (7.1 and 7.3) is shown by app.js before it calls DELETE.
 
 ### Suggestion buttons
 
@@ -167,7 +166,7 @@ If `data.json` does not exist at start, store.js starts with `{ "events": {} }`.
 2. For a new event the Worker makes a random id. For any other API request it takes the id from the path. An id that is not a version 4 UUID gets EVENT_NOT_FOUND, and no storage is touched.
 3. The Worker asks the Durable Object with that id to answer. A Durable Object is a small storage unit that handles one request at a time. It loads the event, runs api.js and saves, with nothing in between, so the first claim wins.
 4. Each save sets an alarm for 60 days later, in place of the earlier alarm. When the alarm rings, the object deletes everything it holds.
-5. Changes are counted per internet address with Cloudflare's rate limiter. It counts in each Cloudflare location separately and approximately. It is there to stop floods, not to count exactly. MEVEE does not save the address.
+5. Changes are counted per internet address with Cloudflare's rate limiter. It counts in each Cloudflare location separately and approximately. It is there to stop floods, not to count exactly. MEVEE does not save the address. Guests on the same Wi-Fi share one address, so the limit is high enough for a whole party.
 
 Every answer has headers that keep the event link private (`Referrer-Policy: no-referrer`), ask search engines not to list the page (`X-Robots-Tag: noindex`), and let the page run only its own code (`Content-Security-Policy`).
 
@@ -188,10 +187,10 @@ Every answer has headers that keep the event link private (`Referrer-Policy: no-
 
 | Risk | What we do |
 |---|---|
-| Two claims arrive at the same time and both fit | store.js uses only sync file functions, so load, check and save run in one step. The second claim sees the new Missing. |
+| Two claims arrive at the same time and both fit | api.js has no `await`, and both stores save in one step, so load, check and save cannot be mixed with another request. The second claim sees the new Missing. |
 | User text runs as HTML (script injection) | app.js uses `textContent` only, never `innerHTML` for user text (8.4). |
 | Anyone with the link can change or delete the event | Known limit, shown on the page. The link is random and never listed, and delete needs confirmation. If it causes trouble, add an organizer link (decision 7). |
-| Someone floods the website | Limits per address (12.2), 100 items per event, 10 KB per request. On the free plan a flood can stop the website until the next day, but it cannot create a bill. |
+| Someone floods the website | Limits per address (12.2), 100 items per event, 10 KB per request. On the free plan a flood can stop the website until the next day, but it cannot create a bill. The daily limit is shared by all sites in the same Cloudflare account. |
 | Offensive text in an event | Only people with the link see it. There is no public list. Anyone with the link can remove it. |
 | Cloudflare changes its free plan or has a failure | Events are short-lived. The local app still works, and api.js can move to another host. |
 | A bad request sent straight to the API | api.js checks every input again through rules.js and limits the body size (8.5). |
@@ -220,10 +219,10 @@ Every answer has headers that keep the event link private (`Referrer-Policy: no-
 | 10.2 | api.js body limit, 413 BODY_TOO_LARGE |
 | 10.3 | An event is one value, read in one step |
 | 10.4 | `addItem` returns LIST_FULL |
-| 11.1 | worker/online.js, wrangler.jsonc |
+| 11.1 | worker/index.js, wrangler.jsonc |
 | 11.2, 11.3, 11.4 | app.js: Share button, `inputMode`, `dir="auto"` |
 | 12.1 | `crypto.randomUUID()`; no route lists events |
-| 12.2 | worker/online.js and the rate limiters in wrangler.jsonc; TOO_MANY |
+| 12.2 | worker/index.js and the rate limiters in wrangler.jsonc; TOO_MANY |
 | 12.3 | The alarm of the Durable Object |
 | 12.4 | The security headers in api.js |
 | 12.5 | The text at the bottom of index.html |

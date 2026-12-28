@@ -3,9 +3,9 @@
   "hooks": [
     {
       "name": "run-tests-after-kiro-saves",
-      "description": "Runs all tests after Kiro saves a JavaScript file in src, public or tests.",
+      "description": "Runs all tests after Kiro saves a JavaScript file in src, public, tests or worker.",
       "trigger": "PostFileSave",
-      "matcher": "(^|[\\\\/])(src|public|tests)[\\\\/][^\\\\/]+\\.js$",
+      "matcher": "(^|[\\\\/])(src|public|tests|worker)[\\\\/][^\\\\/]+\\.js$",
       "action": {
         "type": "command",
         "command": "node .kiro/hooks/run-tests.mjs"

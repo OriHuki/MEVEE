@@ -251,3 +251,10 @@ test('4.4 Property 3 a rejected rule call returns an event equal to the input', 
     }
   }
 });
+
+test('10.4 addItem accepts item number 100 and rejects number 101', () => {
+  let event = createEvent('Picnic', 'e1').event;
+  for (let i = 1; i <= 100; i += 1) event = addItem(event, 'Bread', 1, `i${i}`).event;
+  assert.equal(event.items.length, 100);
+  assert.deepEqual(addItem(event, 'Bread', 1, 'i101'), { ok: false, code: 'LIST_FULL' });
+});

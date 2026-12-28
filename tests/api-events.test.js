@@ -194,3 +194,20 @@ test('8.5 only the fixed static files are served by name', async () => {
     assert.equal(r.status, 200, p);
   }
 });
+
+test('12.1 there is no way to list events', async () => {
+  const { base } = await start();
+  await call(base, 'POST', '/api/events', { name: 'Picnic' });
+  for (const p of ['/api/events', '/api/events/', '/api']) {
+    assert.equal((await call(base, 'GET', p)).status, 404, p);
+  }
+});
+
+test('12.4 the page and the API send the headers that keep the link private', async () => {
+  const { base } = await start();
+  for (const p of ['/', '/e/some-id', '/api/events/some-id']) {
+    const { headers } = await fetch(base + p);
+    assert.equal(headers.get('referrer-policy'), 'no-referrer', p);
+    assert.match(headers.get('x-robots-tag'), /noindex/, p);
+  }
+});

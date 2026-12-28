@@ -50,3 +50,9 @@ test('9.3 text colors have a contrast of at least 4.5 to 1', () => {
     assert.ok(contrast >= 4.5, `${front} on ${back} is ${contrast.toFixed(2)}`);
   }
 });
+
+test('12.5 every page says who can see an event and when it is deleted', () => {
+  const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(page, /Anyone who has the link of an event can see it and change it/);
+  assert.match(page, /deleted 60 days after its last change/);
+});

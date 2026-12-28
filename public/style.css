@@ -56,6 +56,7 @@ button.danger { color: var(--error); }
 .bar::-webkit-progress-bar { background: var(--bar-bg); border-radius: 5px; }
 .bar::-webkit-progress-value { background: var(--bar); border-radius: 5px; }
 .bar::-moz-progress-bar { background: var(--bar); border-radius: 5px; }
+footer { margin-top: 2rem; color: var(--quiet); font-size: 0.9rem; }
 /* Small screens: name on its own line, full-width form buttons */
 @media (max-width: 480px) {
   .item-name { flex: 1 0 100%; }

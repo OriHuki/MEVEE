@@ -35,11 +35,14 @@ export function isComplete(event) {
   return event.items.length >= 1 && event.items.every((item) => missingOf(item) === 0);
 }
 
+const MAX_ITEMS = 100;
+
 export function addItem(event, name, quantity, itemId) {
   const n = validateName(name);
   if (!n.ok) return n;
   const q = validateQuantity(quantity);
   if (!q.ok) return q;
+  if (event.items.length >= MAX_ITEMS) return { ok: false, code: 'LIST_FULL' };
   const newItem = { id: itemId, name: n.value, quantity: q.value, claims: [] };
   return { ok: true, event: { ...event, items: [...event.items, newItem] } };
 }

@@ -12,3 +12,4 @@ node_modules/
 
 # Files of the browser tool
 .playwright-mcp/
+.wrangler/

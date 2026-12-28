@@ -337,3 +337,13 @@ test('4.1 Property 1 through the API: claims never go over the quantity', async 
     assert.equal(state.missing[i], quantity - sum);
   }
 });
+
+test('10.4 item number 101 is rejected and the list stays the same', async () => {
+  const e = await makeEvent();
+  for (let i = 1; i <= 100; i += 1) await makeItem(e, `Item ${i}`, 1);
+  const r = await request('POST', itemsUrl(e), { name: 'One more', quantity: 1 });
+  assert.equal(r.status, 409);
+  assert.equal(r.json.error, 'LIST_FULL');
+  assert.match(r.json.message, /full/);
+  assert.equal((await request('GET', `/api/events/${e}`)).json.event.items.length, 100);
+});
