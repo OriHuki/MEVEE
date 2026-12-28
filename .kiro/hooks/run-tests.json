@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "run-tests-after-kiro-saves",
+      "description": "Runs all tests after Kiro saves a JavaScript file in src, public or tests.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(src|public|tests)[\\\\/][^\\\\/]+\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/run-tests.mjs"
+      }
+    }
+  ]
+}
