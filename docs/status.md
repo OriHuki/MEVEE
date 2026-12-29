@@ -7,6 +7,7 @@ State on 29 December 2026. The website is online at https://mevee.mevee.workers.
 | Issue | What to do about it today |
 |---|---|
 | Anyone with the event link can change or delete the event | Send the link only to the guests |
+| After an event is created, the Share button touches the end of the link | Works, but looks crowded |
 | No live updates | Refresh the page |
 | Buttons and messages are in English only. Names can be in Hebrew | - |
 | Many guests behind one internet address share the limit of 60 changes a minute | Wait a minute |
@@ -17,7 +18,7 @@ State on 29 December 2026. The website is online at https://mevee.mevee.workers.
 | Work | Who | Issue |
 |---|---|---|
 | Try the website on a real phone, without the home network (task 18) | A person | [#5](https://github.com/OriHuki/MEVEE/issues/5) |
-| Try the Skill, the hook and the browser tool inside Kiro (task 14) | A person | [#2](https://github.com/OriHuki/MEVEE/issues/2) |
+| Try the Skill and the hook inside Kiro (task 14). The browser tool was tried | A person | [#2](https://github.com/OriHuki/MEVEE/issues/2) |
 | Final check in a browser and on a phone (task 8) | A person | [#1](https://github.com/OriHuki/MEVEE/issues/1) |
 | Choose a license | The owner | [#3](https://github.com/OriHuki/MEVEE/issues/3) |
 

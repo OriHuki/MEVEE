@@ -46,4 +46,28 @@ The app itself does not use this tool and still has no packages.
 
 On 28 December 2026 the server was started outside Kiro with these settings, but with Chromium and no window. It connected, all the tool names in the settings exist, and it opened MEVEE and read the page.
 
-**Not checked yet:** a run inside Kiro with Edge (task 14).
+On 29 December 2026 `/page-check` was run inside Kiro, with Edge, at 390 and at 1000 pixels. All the criteria that it checked passed.
+
+| Part | Criteria | Result |
+|---|---|---|
+| Create and open an event, add an item | 1.1, 1.3, 2.1, 6.3 | Passed |
+| Suggestion buttons | 2.5, 2.6 | Passed |
+| Claim 1 of 2, claim too much, complete the list | 4.1, 4.4, 6.1 | Passed |
+| Delete: the question, Cancel, Confirm delete | 7.1, 7.2, 7.3 | Passed. For 7.2 only the message was checked, not the old link |
+| No sideways scrolling | 9.1 | Passed. Judged from the position of each part, not from a measured scroll width |
+| Buttons and fields at least 44 pixels high | 9.2 | Passed |
+| An outline when moving with Tab | 9.4 | Passed for the parts that were tried |
+
+The other criteria are not part of this check. The tool also found a problem that no criterion covers: after an event is created, the Share button touches the end of the link.
+
+Kiro connected to the server. 21 of its 25 tools are on:
+
+![The list of tools in Kiro, with the turned-off tools marked as disabled](images/kiro-mcp-connected.png)
+
+Kiro asked before it opened an address:
+
+![Kiro asks for approval to open 127.0.0.1:3000](images/kiro-mcp-approval.png)
+
+The page after the last claim, saved by the tool:
+
+![The event "Page check" with a complete list, at phone width](images/kiro-page-check.png)

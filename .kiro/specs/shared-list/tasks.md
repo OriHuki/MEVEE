@@ -137,6 +137,7 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
 - [ ] 14. Try the tools inside Kiro
   - Files: `docs/skill.md`, `docs/hook.md`, `docs/mcp.md`.
   - Run `/trace-check` and `/page-check`, and let Kiro save a file in `src/` so that the hook runs. Write in the three documents what happened.
+  - Done so far: `/page-check`, on 29 December 2026. Still open: `/trace-check` and the hook.
   - Criteria: none (evidence of use).
   - Depends on: tasks 12, 13.
   - Done when: each document has a dated result from a run in Kiro.

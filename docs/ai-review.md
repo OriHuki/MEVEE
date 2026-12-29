@@ -19,6 +19,7 @@ Tasks 1 to 9 and the first look of the page were made with Kiro, from written pr
 | New criteria 9.1 to 10.3 were written without tasks | The first run of trace-check listed 10 problems | Task 11 and new rows in the criteria table |
 | The first test of the 60-day deletion and of saving after a restart talked to an old server that had not stopped | The answers did not match the changed code | The old server was stopped and both checks were run again |
 | tasks.md named an automatic test for the number keyboard (11.3), but nobody had written it. trace-check missed it, because the row also named a manual check | Reading the table against the test files | The test was written, and trace-check now looks for each test that the table names |
+| Before the page check, Kiro said that app.js has no suggestion buttons, and expected 2.5 and 2.6 to fail | Looking at app.js, and at the page in the browser. The buttons were there, and both criteria passed | No change in the code. The result comes from the page, not from what the AI expects |
 | An edit left mixed line endings in requirements.md | A later edit could not find its text | One line ending for all files, set in `.gitattributes` |
 
 ## What we learned
@@ -34,5 +35,5 @@ Tasks 1 to 9 and the first look of the page were made with Kiro, from written pr
 | [Tests](../tests) | By hand, after Kiro saves a file ([hook](hook.md)), and on GitHub after every push |
 | [Website check](../scripts/check-online.mjs) | By hand, and on GitHub after every push, against Cloudflare's own software |
 | [trace-check](skill.md) | When asked, and on GitHub after every push |
-| [Page check](mcp.md) | When asked, in Kiro |
+| [Page check](mcp.md) | When asked, in Kiro. Last run on 29 December 2026 |
 | A person | Task 8, not done yet |
