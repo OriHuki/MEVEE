@@ -1,29 +1,27 @@
 # Publish the website
 
-The website runs on [Cloudflare](https://www.cloudflare.com), on the free plan, in an account that is only for MEVEE. After it is connected once, every push to `main` publishes the new version by itself. [GitHub Actions](../.github/workflows/tests.yml) does this, and only if all checks pass.
+The website is at **https://mevee.mevee.workers.dev**. It runs on [Cloudflare](https://www.cloudflare.com), on the free plan, in an account that is only for MEVEE.
 
-## Connect it once
+## How a change gets online
 
-1. **Make a separate account.** In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Accounts**, then **Create Account**, and name it `MEVEE`. The same login works. Check that MEVEE is the open account before each of the next steps.
-2. **Choose the address.** Open [this page](https://dash.cloudflare.com/?to=/:account/workers/onboarding), choose the MEVEE account and pick a free name, for example `mevee-app`. The address is then `https://mevee.mevee-app.workers.dev`. The name is public.
-3. **Make a key.** In the MEVEE account, open the account API tokens page, then **Create Token**, and choose the template **Edit Cloudflare Workers**. Limit it to the MEVEE account. Copy the token, because it is shown only once.
-4. **Give the key to GitHub.** In the repository, open [Settings, Secrets and variables, Actions](https://github.com/OriHuki/MEVEE/settings/secrets/actions) and add two secrets:
-   - `CLOUDFLARE_API_TOKEN`: the token
-   - `CLOUDFLARE_ACCOUNT_ID`: the account ID of MEVEE, from its **Workers & Pages** page
-5. **Publish.** Open [Actions, Tests](https://github.com/OriHuki/MEVEE/actions/workflows/tests.yml) and press **Run workflow**. The address appears in the summary of the run.
+1. Push to `main` on GitHub.
+2. Cloudflare sees the push, takes the code and runs all the tests.
+3. If they pass, it publishes the new version. If one fails, it stops, and the old version stays online.
 
-Never write the token in a file, a chat or an issue. If it leaks, delete it in Cloudflare and make a new one.
-
-If the address asks visitors to sign in, open the Worker in Cloudflare, then **Access** (or **Security**), and make it public.
-
-## Why not Cloudflare's own GitHub connection
-
-[Cloudflare says](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/) that a GitHub account should point to only one Cloudflare account. A key in GitHub does not touch the connection of another project, and it can reach only the MEVEE account.
+The rule in step 3 is the `build` line in [wrangler.jsonc](../wrangler.jsonc). GitHub runs more checks after the same push, such as Windows and `trace-check`. Cloudflare does not wait for those, so look at both results: they appear next to the commit on GitHub.
 
 ## Check it
 
-1. The publish step runs `scripts/check-online.mjs` on the public address. It creates a test event, tries the main actions and deletes the event. To run it by hand: `node scripts/check-online.mjs https://THE-ADDRESS`.
+1. Run `node scripts/check-online.mjs https://mevee.mevee.workers.dev`. It creates a test event, tries the main actions and deletes the event.
 2. Turn off Wi-Fi on a phone, open the address, create an event and send its link to a second phone.
+
+## Connect it again, if it is ever needed
+
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), choose the MEVEE account, then **Workers & Pages**, then **Create application**.
+2. Connect GitHub, and allow only the MEVEE repository.
+3. Name it `mevee` and press **Deploy**. The other settings come from wrangler.jsonc.
+
+[Cloudflare says](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/) that a GitHub account should point to only one Cloudflare account. So do not connect another project of the same GitHub account from a different Cloudflare account.
 
 ## Try it on your own computer first
 
@@ -38,4 +36,4 @@ In the dashboard, open the Worker, then **Settings**, and delete it. This also d
 - **Cost:** nothing on the free plan. After 100,000 requests in a day it stops answering until the next day.
 - **Separate limit:** the daily limit belongs to the whole Cloudflare account. This is why MEVEE has its own account: it cannot stop another project, and no other project can stop MEVEE.
 - **Names of guests** are stored by Cloudflare until the event is deleted. Cloudflare also sees the internet address of each visitor, as every host does. MEVEE does not save it.
-- The settings are in [wrangler.jsonc](../wrangler.jsonc). The key is a GitHub secret, not a file in the repository.
+- The settings are in [wrangler.jsonc](../wrangler.jsonc). There are no passwords or keys in the repository.

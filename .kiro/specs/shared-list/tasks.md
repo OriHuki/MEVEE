@@ -167,7 +167,8 @@ We build MEVEE in this order: rules.js, store.js, server.js, the page, a final c
   - _Requirements: 11.2, 11.3, 11.4, 12.5_
 
 - [ ] 18. Publish the website
-  - Files: `docs/publish.md`, `README.md`, `.github/workflows/tests.yml`.
+  - Files: `docs/publish.md`, `README.md`, `wrangler.jsonc`.
+  - Published on 29 December 2026. The main actions were checked on the public address. The check on a real phone is still open.
   - Only after the owner of the project agrees. Then run check-online.mjs on the public address, and open an event on a real phone.
   - Criteria: 11.1.
   - Depends on: tasks 16, 17.

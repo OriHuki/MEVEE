@@ -182,7 +182,7 @@ Every answer has headers that keep the event link private (`Referrer-Policy: no-
    - Cloudflare with one shared database (D1). Not chosen: two claims at the same time would need extra care, because the check and the save are separate steps.
 6. **The local app stays, and shares api.js with the website.** Alternative: only the website, tested with Cloudflare's tools. Not chosen: tests with plain Node are fast and need no packages. The price is two small files that receive requests.
 7. **The link is the only key.** Alternative: a separate organizer link that alone can delete. Not chosen for now: it adds a second kind of link to explain. See the risk below.
-8. **GitHub Actions publishes the website, with a key in a GitHub secret.** Alternative: Cloudflare's own GitHub connection. Not chosen: Cloudflare says that a GitHub account should point to only one Cloudflare account, and the owner has two. The price is one key to keep safe. It can reach only the MEVEE account.
+8. **Cloudflare publishes each push to `main`, after it runs the tests.** Alternative: GitHub Actions publishes, with a Cloudflare key in a GitHub secret. Not chosen: it needs one more key to keep safe. The price is that Cloudflare runs only `node --test` and does not wait for the other GitHub checks, and that the GitHub account should stay connected to this one Cloudflare account.
 
 ## Risks
 

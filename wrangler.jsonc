@@ -3,6 +3,8 @@
   "name": "mevee",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // The tests run before each publish. If one fails, nothing is published.
+  "build": { "command": "node --test" },
   "workers_dev": true,
   "preview_urls": false,
   // Do not keep logs of visits: an event link in a log would open the event.

@@ -1,6 +1,6 @@
 # Status: known issues and remaining work
 
-State on 28 December 2026. The work is tracked in [GitHub issues](https://github.com/OriHuki/MEVEE/issues) and in [tasks.md](../.kiro/specs/shared-list/tasks.md).
+State on 29 December 2026. The website is online at https://mevee.mevee.workers.dev. The work is tracked in [GitHub issues](https://github.com/OriHuki/MEVEE/issues) and in [tasks.md](../.kiro/specs/shared-list/tasks.md).
 
 ## Known issues
 
@@ -16,7 +16,7 @@ State on 28 December 2026. The work is tracked in [GitHub issues](https://github
 
 | Work | Who | Issue |
 |---|---|---|
-| Publish the website (task 18) | The owner | [#5](https://github.com/OriHuki/MEVEE/issues/5) |
+| Try the website on a real phone, without the home network (task 18) | A person | [#5](https://github.com/OriHuki/MEVEE/issues/5) |
 | Try the Skill, the hook and the browser tool inside Kiro (task 14) | A person | [#2](https://github.com/OriHuki/MEVEE/issues/2) |
 | Final check in a browser and on a phone (task 8) | A person | [#1](https://github.com/OriHuki/MEVEE/issues/1) |
 | Choose a license | The owner | [#3](https://github.com/OriHuki/MEVEE/issues/3) |

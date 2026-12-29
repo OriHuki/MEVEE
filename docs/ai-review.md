@@ -19,6 +19,7 @@ Tasks 1 to 9 and the first look of the page were made with Kiro, from written pr
 | New criteria 9.1 to 10.3 were written without tasks | The first run of trace-check listed 10 problems | Task 11 and new rows in the criteria table |
 | The first test of the 60-day deletion and of saving after a restart talked to an old server that had not stopped | The answers did not match the changed code | The old server was stopped and both checks were run again |
 | tasks.md named an automatic test for the number keyboard (11.3), but nobody had written it. trace-check missed it, because the row also named a manual check | Reading the table against the test files | The test was written, and trace-check now looks for each test that the table names |
+| The website was connected so that a push with a failing test could go online | Asking what happens after a bad push | Cloudflare now runs the tests first. With a deliberate mistake, the publish command stopped with an error |
 | An edit left mixed line endings in requirements.md | A later edit could not find its text | One line ending for all files, set in `.gitattributes` |
 
 ## What we learned

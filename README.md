@@ -6,7 +6,7 @@ A small web app for a shared meal or picnic. One person makes a list, and guests
 
 ## Use it on a phone
 
-MEVEE is ready to run as a website, but it is not published yet. [docs/publish.md](docs/publish.md) explains how. After that, guests open the event link in the browser of their phone, and there is nothing to install.
+Open **https://mevee.mevee.workers.dev**, create an event and send its link. Guests open it in the browser of their phone, and there is nothing to install. How the website is published is in [docs/publish.md](docs/publish.md).
 
 ## Run it on your own computer
 
