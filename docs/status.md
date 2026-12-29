@@ -18,7 +18,7 @@ State on 29 December 2026. The website is online at https://mevee.mevee.workers.
 | Work | Who | Issue |
 |---|---|---|
 | Try the website on a real phone, without the home network (task 18) | A person | [#5](https://github.com/OriHuki/MEVEE/issues/5) |
-| Try the Skill and the hook inside Kiro (task 14). The browser tool was tried | A person | [#2](https://github.com/OriHuki/MEVEE/issues/2) |
+| Try the hook inside Kiro (task 14). The Skill and the browser tool were tried | A person | [#2](https://github.com/OriHuki/MEVEE/issues/2) |
 | Final check in a browser and on a phone (task 8) | A person | [#1](https://github.com/OriHuki/MEVEE/issues/1) |
 | Choose a license | The owner | [#3](https://github.com/OriHuki/MEVEE/issues/3) |
 

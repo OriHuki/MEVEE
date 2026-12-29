@@ -38,4 +38,10 @@ Run from a terminal on 28 and 29 December 2026:
 
 [Tests](../tests/tools.test.js) check that it finds each kind of gap.
 
-**Not checked yet:** a run inside Kiro (task 14).
+## Run in Kiro
+
+On 29 December 2026 `/trace-check` was run inside Kiro 1.4.13. It took 25 seconds and gave the same result as the terminal: 50 criteria, 95 tests, all covered. As the Skill asks, Kiro listed the 8 criteria that are checked only in a browser and asked when that was last done, without inventing an answer.
+
+Kiro skipped step 5, reading the tests of the criteria that changed, and said so. So this run shows that every criterion has a test or a browser check, not that each test is good.
+
+![Kiro's answer to /trace-check](images/kiro-trace-check.png)
