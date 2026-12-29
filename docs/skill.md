@@ -25,13 +25,16 @@ A general review Skill would let the AI compare the files itself, and it can mis
 
 ## Results so far
 
-Run from a terminal on 28 December 2026:
+Run from a terminal on 28 and 29 December 2026:
 
 | Version | Result |
 |---|---|
 | First version on GitHub | 31 criteria, 72 tests, all covered |
 | After criteria 9.1 to 10.3 were added | 10 problems: 7 criteria had no task, and 3 of them had no test or browser check |
 | After task 11 | 40 criteria, 76 tests, all covered |
+| After the website was added | 50 criteria, 94 tests, "all covered". This was wrong: tasks.md named a test for 11.3 that did not exist |
+| After the Skill learned to look for each named test | 1 problem: the missing test for 11.3 |
+| After that test was written | 50 criteria, 95 tests, all covered |
 
 [Tests](../tests/tools.test.js) check that it finds each kind of gap.
 

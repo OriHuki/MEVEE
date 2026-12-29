@@ -37,23 +37,43 @@ export function readTestNames(text) {
   return [...text.matchAll(/^\s*test\((['"`])(.*?)\1,/gm)].map((m) => m[2]);
 }
 
-/** Compares everything. Returns { problems, browserOnly, criteria, tests }. */
+/** Returns the criteria at the start of a test name: '5.1 and 5.2 cancel' gives ['5.1', '5.2']. */
+function idsOf(testName) {
+  return testName.match(/^\d+\.\d+(?:(?: and | )\d+\.\d+)*(?= )/)?.[0].match(ID) ?? [];
+}
+
+/** Returns the tests that the table in tasks.md names, for example rules.test.js "1.1 ...". */
+export function readNamedTests(text) {
+  const rows = text.split(/\r?\n/).filter((l) => /^\| \d+\.\d+ \|/.test(l));
+  return rows.flatMap((l) => [...l.matchAll(/([\w-]+\.test\.js) "([^"]+)"/g)])
+    .map(([, file, name]) => ({ file, start: name.replace(/\.\.\.$/, '').trim() }));
+}
+
+/** Compares everything. testNames holds the test names of each file. Returns { problems, browserOnly, criteria, tests }. */
 export function check({ requirements, design, tasks, testNames }) {
   const criteria = readCriteria(requirements);
   const known = new Set(criteria);
   const inDesign = readDesign(design);
   const inTasks = readTasks(tasks);
   const tested = [];
+  let tests = 0;
   const problems = [];
 
-  for (const name of testNames) {
+  for (const name of Object.values(testNames).flat()) {
     if (name.startsWith('tool:')) continue;
-    const id = name.match(/^(\d+\.\d+) /);
-    if (id) tested.push(id[1]);
-    else problems.push(`Test "${name}" does not start with a criterion`);
+    const ids = idsOf(name);
+    if (ids.length === 0) problems.push(`Test "${name}" does not start with a criterion`);
+    else tests += 1;
+    tested.push(...ids);
   }
   for (const [place, ids] of [['design.md', inDesign], ['tasks.md', inTasks], ['A test', tested]]) {
     for (const id of new Set(ids)) if (!known.has(id)) problems.push(`${place} names ${id}, which is not in requirements.md`);
+  }
+
+  for (const { file, start } of readNamedTests(tasks)) {
+    const exists = (testNames[file] ?? []).some((name) => name.startsWith(`${start} `) || name.startsWith(`${start},`)
+      || name === start || idsOf(name).includes(start));
+    if (!exists) problems.push(`tasks.md names the test "${start}" in ${file}, which does not exist`);
   }
 
   // A criterion without a test is allowed only if the table in tasks.md says how it is checked in a browser.
@@ -68,7 +88,7 @@ export function check({ requirements, design, tasks, testNames }) {
     if (browserRows.has(id)) browserOnly.push(id);
     else problems.push(`${id} has no test and no browser check`);
   }
-  return { problems, browserOnly, criteria, tests: tested.length };
+  return { problems, browserOnly, criteria, tests };
 }
 
 function specFolder(argument) {
@@ -82,8 +102,8 @@ function specFolder(argument) {
 function main() {
   const folder = specFolder(process.argv[2]);
   const read = (name) => readFileSync(path.join(folder, name), 'utf8');
-  const testNames = readdirSync('tests').filter((n) => n.endsWith('.test.js'))
-    .flatMap((n) => readTestNames(readFileSync(path.join('tests', n), 'utf8')));
+  const testNames = Object.fromEntries(readdirSync('tests').filter((n) => n.endsWith('.test.js'))
+    .map((n) => [n, readTestNames(readFileSync(path.join('tests', n), 'utf8'))]));
   const result = check({ requirements: read('requirements.md'), design: read('design.md'), tasks: read('tasks.md'), testNames });
   if (result.criteria.length === 0) throw new Error('No criteria found in requirements.md');
 

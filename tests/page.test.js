@@ -56,3 +56,11 @@ test('12.5 every page says who can see an event and when it is deleted', () => {
   assert.match(page, /Anyone who has the link of an event can see it and change it/);
   assert.match(page, /deleted 60 days after its last change/);
 });
+
+test('11.3 every quantity field asks for the number keyboard', () => {
+  const source = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(source, /if \(name === 'quantity'\) input\.inputMode = 'numeric';/);
+  // Every field is made by field(), so no quantity field can miss the line above.
+  assert.equal(source.match(/el\('input'\)/g).length, 1);
+  assert.equal(source.match(/field\('quantity'/g).length, 2);
+});

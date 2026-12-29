@@ -1,6 +1,6 @@
 # Review of AI output
 
-AI tools wrote almost all the text and code in this project. This page lists mistakes they made, how each one was found, and what changed. State on 28 December 2026.
+AI tools wrote almost all the text and code in this project. This page lists mistakes they made, how each one was found, and what changed. State on 29 December 2026.
 
 Tasks 1 to 9 and the first look of the page were made with Kiro, from written prompts. Tasks 10 to 13 and 15 to 17 were made with another AI assistant, outside Kiro. An AI assistant also did much of the checking, so a person still has to do the final check (task 8).
 
@@ -18,6 +18,7 @@ Tasks 1 to 9 and the first look of the page were made with Kiro, from written pr
 | Several tasks ran one after another without a stop for review, and an old prompt that ran late reset the marks of finished tasks | Reading tasks.md after each run | Marks corrected. One task and one chat at a time |
 | New criteria 9.1 to 10.3 were written without tasks | The first run of trace-check listed 10 problems | Task 11 and new rows in the criteria table |
 | The first test of the 60-day deletion and of saving after a restart talked to an old server that had not stopped | The answers did not match the changed code | The old server was stopped and both checks were run again |
+| tasks.md named an automatic test for the number keyboard (11.3), but nobody had written it. trace-check missed it, because the row also named a manual check | Reading the table against the test files | The test was written, and trace-check now looks for each test that the table names |
 | An edit left mixed line endings in requirements.md | A later edit could not find its text | One line ending for all files, set in `.gitattributes` |
 
 ## What we learned
