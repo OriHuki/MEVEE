@@ -13,3 +13,6 @@ node_modules/
 # Files of the browser tool
 .playwright-mcp/
 .wrangler/
+
+# The log of the test hook
+.kiro/hooks/run-tests.log
