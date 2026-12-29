@@ -182,7 +182,7 @@ Test files are in `tests/`. Test names start with the criterion ID.
 
 | Criterion | Task | Test (file and name) or manual check |
 |---|---|---|
-| 1.1 | 1, 4, 6 | rules.test.js "1.1 ..."; api-events.test.js "1.1 ..."; manual check of the shown link |
+| 1.1 | 1, 4, 6, 17 | rules.test.js "1.1 ..."; api-events.test.js "1.1 ..."; app.test.js "1.1 ..."; manual check of the shown link |
 | 1.2 | 1, 4 | rules.test.js "1.2 ..."; api-events.test.js "1.2 ..." |
 | 1.3 | 4, 6 | api-events.test.js "1.3 ..."; manual check of the page |
 | 1.4 | 4, 6 | api-events.test.js "1.4 ..."; manual check of the not-found message |
@@ -224,7 +224,7 @@ Test files are in `tests/`. Test names start with the criterion ID.
 | 10.3 | 11 | limits.test.js "10.3 ..." |
 | 10.4 | 15 | rules.test.js "10.4 ..."; api-items.test.js "10.4 ..." |
 | 11.1 | 18 | manual check with a real phone |
-| 11.2 | 17 | browser check: the menu opens, or the link is copied |
+| 11.2 | 17 | app.test.js "11.2 ..."; browser check: the menu opens, or the link is copied |
 | 11.3 | 17 | page.test.js "11.3 ..."; manual check with a real phone |
 | 11.4 | 17 | browser check with a Hebrew name |
 | 12.1 | 15, 16 | api-events.test.js "12.1 ..."; online.test.js "12.1 ..." |
