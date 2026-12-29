@@ -7,7 +7,6 @@ State on 29 December 2026. The website is online at https://mevee.mevee.workers.
 | Issue | What to do about it today |
 |---|---|
 | Anyone with the event link can change or delete the event | Send the link only to the guests |
-| After an event is created, the Share button touches the end of the link | Works, but looks crowded |
 | No live updates | Refresh the page |
 | Buttons and messages are in English only. Names can be in Hebrew | - |
 | Many guests behind one internet address share the limit of 60 changes a minute | Wait a minute |

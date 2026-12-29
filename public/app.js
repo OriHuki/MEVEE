@@ -97,7 +97,9 @@ function renderHome() {
     }
     const link = el('a', window.location.origin + '/e/' + body.event.id);
     link.href = '/e/' + encodeURIComponent(body.event.id);
-    result.append(el('p', 'Event created. Share this link:'), link, shareButton(body.event));
+    const shareLine = el('p');
+    shareLine.append(shareButton(body.event));
+    result.append(el('p', 'Event created. Share this link:'), link, shareLine);
     input.value = '';
   });
 

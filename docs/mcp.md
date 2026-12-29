@@ -60,7 +60,7 @@ On 29 December 2026 `/page-check` was run inside Kiro, with Edge, at 390 and at 
 
 The check took about 4 minutes. Kiro's own report, as screenshots: [part 1](images/kiro-results-1.png), [part 2](images/kiro-results-2.png), [part 3](images/kiro-results-3.png).
 
-The other criteria are not part of this check. The tool also found a problem that no criterion covers: after an event is created, the Share button touches the end of the link.
+The other criteria are not part of this check. The tool also found a problem that no criterion covers: after an event is created, the Share button touched the end of the link. It was fixed the same day.
 
 Kiro connected to the server. 21 of its 25 tools are on:
 
